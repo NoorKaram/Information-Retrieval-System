@@ -37,9 +37,6 @@ and are L2-normalized before the dot product.
 ## Project structure
 
 ```
-=======
-
-Project structure
 >>>>>>> 14c8f6675880f44afcb0b186b911d06d1902440c
 project/
   app.py                 GUI, wiring, output.txt export
