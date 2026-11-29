@@ -38,31 +38,6 @@ and are L2-normalized before the dot product.
 
 ```
 =======
-IR Project: Positional Index & TF-IDF Search
-
-An information retrieval system written in Python. A PySpark job builds a positional index from a folder of text documents. The app then computes TF, DF/IDF, TF-IDF and normalized document vectors, supports phrase queries and Boolean AND / AND NOT queries, ranks the results by cosine similarity, and shows everything in a simple tkinter GUI.
-
-Course: Information Storage and Retrieval. Assigned domain: Healthcare.
-
-Features
-Positional index built with Spark (1-based token positions)
-Term frequency (raw and weighted), document frequency, IDF
-TF-IDF matrix, document vector lengths, normalized TF-IDF matrix
-Phrase queries using term positions, e.g. "patient care"
-Boolean queries: AND and AND NOT between phrases
-Ranking of the matching documents by cosine similarity
-Works on any dataset of d1.txt, d2.txt, ... files
-Clean light GUI with a table for every output
-Calculation conventions
-Item	Formula
-Weighted TF	1 + log10(TF) for TF > 0
-IDF	log10(N / DF)
-TF-IDF	Weighted TF x IDF
-Vector length	sqrt(sum of squared TF-IDF weights)
-Normalized TF-IDF	TF-IDF / vector length
-Similarity	dot product of the normalized query and document vectors
-
-Terms are lowercased and split on whitespace. Query terms use the same weighting and are L2-normalized before the dot product.
 
 Project structure
 >>>>>>> 14c8f6675880f44afcb0b186b911d06d1902440c
@@ -94,16 +69,6 @@ Check what you already have:
 
 ```
 =======
-Requirements
-Tool	Version	Download
-Python	3.9 or newer	https://www.python.org/downloads/
-Java	17 or newer	https://adoptium.net
-PySpark	recent	python -m pip install pyspark
-psutil (optional)	recent	python -m pip install psutil
-
-When installing Python on Windows, tick Add python.exe to PATH and keep the tcl/tk option selected, since the GUI needs it.
-
-Check what you already have:
 
 >>>>>>> 14c8f6675880f44afcb0b186b911d06d1902440c
 python --version
