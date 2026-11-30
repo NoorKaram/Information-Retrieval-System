@@ -14,7 +14,7 @@ def load_docs(folder=DEFAULT_DIR):
             f"Dataset folder does not exist: {folder.resolve()}"
         )
 
-    files = sorted(folder.glob("*.txt"), key=lambda p: p.name.lower())
+    files = sorted(folder.glob("*.txt"), key=lambda p: int(p.stem[1:]))
 
     if not files:
         raise FileNotFoundError(

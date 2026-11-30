@@ -87,7 +87,18 @@ def phrase_info(q):
 
 def query(q, mode):
 
-    if mode == "Phrase":
+    if mode == "Term":
+
+        clean_query = search.clean(q).lower()
+        words = clean_query.split()
+
+        if len(words) != 1:
+            raise ValueError("Term Query must contain exactly one word.")
+
+        qterms = words
+        matched = sorted(index.get(words[0], {}).keys())
+
+    elif mode == "Phrase":
 
         clean_query = search.clean(q)
 
@@ -552,7 +563,7 @@ mode_var = tk.StringVar(value="Phrase")
 mode_box = ttk.Combobox(
     mode_frame,
     textvariable=mode_var,
-    values=["Phrase", "Boolean"],
+    values=["Term", "Phrase", "Boolean"],
     state="readonly",
     width=14
 )
@@ -771,7 +782,7 @@ def run_search():
 
     positions = (
         phrase_info(query_text)
-        if mode == "Phrase"
+        if mode in ("Term", "Phrase")
         else {}
     )
 
