@@ -1,9 +1,3 @@
-"""
-MEMBER 5 - Query vector, cosine similarity and ranking.
-
-The query is weighted like a document: (1 + log10(TF)) * IDF, then L2-normalized.
-Similarity = dot product of the normalized query vector and a normalized doc vector.
-"""
 import math
 
 from term_stats import weight
