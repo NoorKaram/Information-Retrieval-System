@@ -29,3 +29,16 @@ def rank(docs, qterms, idf, normalized):
 def results_table(ranked):
     return (["Rank", "Document", "Similarity"],
             [[i, f"d{d}", f"{s:.4f}"] for i, (d, s) in enumerate(ranked, 1)])
+
+
+def query_table(qterms, idf):
+    """Query-vector rows: term, weighted TF, query TF-IDF, normalized weight. Also the length."""
+    counts = {}
+    for t in qterms:
+        if t in idf:
+            counts[t] = counts.get(t, 0) + 1
+    vec = {t: weight(c) * idf[t] for t, c in counts.items()}
+    length = math.sqrt(sum(v * v for v in vec.values()))
+    rows = [[t, f"{weight(counts[t]):.4f}", f"{vec[t]:.4f}",
+             f"{(vec[t] / length if length else 0.0):.4f}"] for t in vec]
+    return length, rows
