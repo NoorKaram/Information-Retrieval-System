@@ -8,7 +8,7 @@ def phrase_docs(index, phrase):
     if not words or any(w not in index for w in words):
         return set()
     common = set.intersection(*(set(index[w]) for w in words))
-    hits = set()
+    hits = set() 
     for d in common:
         positions = [set(index[w][d]) for w in words]
         if any(all(p + k in positions[k] for k in range(1, len(words)))
